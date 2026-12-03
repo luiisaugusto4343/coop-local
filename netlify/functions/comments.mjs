@@ -5,6 +5,10 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 
+// Chave própria do painel do Luisin4343 (só o hash SHA-256 fica aqui; a chave em si não).
+const LUISIN_KEY_SHA256 = "79cd7b8348ecf88e24afe5c31d9a5b45165cda7ad93ca52ec137a53795ae32d5";
+const sha = (v) => crypto.createHash("sha256").update(v).digest("hex");
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
@@ -93,9 +97,11 @@ export default async (req, context) => {
 
   if (req.method === "DELETE") {
     const admin = (process.env.ADMIN_KEY || process.env.LUIS_ADMIN || "").trim();
-    const given = req.headers.get("x-admin-key") || "";
+    const given = (req.headers.get("x-admin-key") || "").trim();
+    // a chave do Luisin4343 só apaga comentários do portfólio; a do Co-op Local apaga dos dois
+    const luisinOk = site === "luisin" && !!given && crypto.timingSafeEqual(Buffer.from(sha(given)), Buffer.from(LUISIN_KEY_SHA256));
     const ok =
-      admin && given.length === admin.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(admin));
+      luisinOk || (admin && given.length === admin.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(admin)));
     if (!ok) return json({ error: "forbidden" }, 403);
     const id = new URL(req.url).searchParams.get("id") || "";
     if (!id.startsWith("c/")) return json({ error: "invalid" }, 400);

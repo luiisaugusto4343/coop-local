@@ -5,6 +5,10 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 
+// Chave própria do painel do Luisin4343 (só o hash SHA-256 fica aqui; a chave em si não).
+const LUISIN_KEY_SHA256 = "79cd7b8348ecf88e24afe5c31d9a5b45165cda7ad93ca52ec137a53795ae32d5";
+const sha = (v) => crypto.createHash("sha256").update(v).digest("hex");
+
 const SITES = { luisin: "config-luisin" };
 const PROJECTS = ["coop-local", "entresonho", "novos-minerios", "someone-is-watching", "goods-time", "pvp-training", "bounty-hunter", "more-pickaxes", "pode-quebrar", "villagers-customized", "capivaracraft"];
 const STATUS = ["stable", "beta", "alpha", "soon", "hidden"];
@@ -23,7 +27,8 @@ const json = (data, status = 200) =>
 
 const isAdmin = (req) => {
   const admin = (process.env.ADMIN_KEY || process.env.LUIS_ADMIN || "").trim();
-  const given = req.headers.get("x-admin-key") || "";
+  const given = (req.headers.get("x-admin-key") || "").trim();
+  if (given && crypto.timingSafeEqual(Buffer.from(sha(given)), Buffer.from(LUISIN_KEY_SHA256))) return true;
   return !!admin && given.length === admin.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(admin));
 };
 
