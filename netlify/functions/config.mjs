@@ -22,7 +22,7 @@ const json = (data, status = 200) =>
   });
 
 const isAdmin = (req) => {
-  const admin = process.env.ADMIN_KEY;
+  const admin = (process.env.ADMIN_KEY || process.env.LUIS_ADMIN || "").trim();
   const given = req.headers.get("x-admin-key") || "";
   return !!admin && given.length === admin.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(admin));
 };

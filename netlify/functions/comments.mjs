@@ -92,7 +92,7 @@ export default async (req, context) => {
   }
 
   if (req.method === "DELETE") {
-    const admin = process.env.ADMIN_KEY;
+    const admin = (process.env.ADMIN_KEY || process.env.LUIS_ADMIN || "").trim();
     const given = req.headers.get("x-admin-key") || "";
     const ok =
       admin && given.length === admin.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(admin));
