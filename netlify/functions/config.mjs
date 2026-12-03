@@ -6,7 +6,7 @@ import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 
 const SITES = { luisin: "config-luisin" };
-const PROJECTS = ["coop-local", "entresonho", "novos-minerios", "someone-is-watching", "pvp-training", "bounty-hunter", "more-pickaxes", "pode-quebrar", "villagers-customized", "capivaracraft"];
+const PROJECTS = ["coop-local", "entresonho", "novos-minerios", "someone-is-watching", "goods-time", "pvp-training", "bounty-hunter", "more-pickaxes", "pode-quebrar", "villagers-customized", "capivaracraft"];
 const STATUS = ["stable", "beta", "alpha", "soon", "hidden"];
 const DEFAULT = { projects: { "coop-local": { status: "stable", featured: true, isNew: false }, entresonho: { status: "beta", featured: false, isNew: false }, "someone-is-watching": { status: "beta", featured: false, isNew: false } }, updated: 0 };
 

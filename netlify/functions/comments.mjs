@@ -19,7 +19,7 @@ const json = (data, status = 200) =>
 // Sites que usam esta API: "coop" (Co-op Local) e "luisin" (portfólio Luisin4343)
 const SITES = { coop: "comments", luisin: "comments-luisin" };
 const VERSIONS = ["26.2", "1.21.11", "1.21.8", ""];
-const PROJECTS = ["", "coop-local", "entresonho", "novos-minerios", "someone-is-watching", "pvp-training", "bounty-hunter", "more-pickaxes", "pode-quebrar", "villagers-customized", "capivaracraft"];
+const PROJECTS = ["", "coop-local", "entresonho", "novos-minerios", "someone-is-watching", "goods-time", "pvp-training", "bounty-hunter", "more-pickaxes", "pode-quebrar", "villagers-customized", "capivaracraft"];
 const MAX_LIST = 200;
 const COOLDOWN_MS = 45_000;
 
