@@ -260,6 +260,56 @@ section.first{padding-top:160px}
 .lopt strong{display:block;font-size:16px}
 .lopt small{color:var(--muted);font-size:13px}
 
+/* ===== COMENTÁRIOS ===== */
+.cm-layout{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
+.cm-form{padding:26px;display:grid;gap:16px;position:sticky;top:100px}
+.cm-form h3{font-family:var(--head);font-size:20px;letter-spacing:-.015em}
+.fld{display:grid;gap:7px;font-size:13px;color:var(--muted);position:relative}
+.fld input,.fld select,.fld textarea{width:100%;font:15px Inter,sans-serif;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.fld select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.fld select option{background:#0a0e18}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stars{display:flex;gap:2px;height:44px;align-items:center}
+.stars button{background:none;border:0;font-size:24px;line-height:1;color:rgba(255,255,255,.18);cursor:pointer;padding:2px;transition:color .15s,transform .15s}
+.stars button.on{color:var(--a);text-shadow:0 0 12px rgba(251,191,36,.5)}
+.stars button:hover{transform:scale(1.15)}
+.count{position:absolute;right:10px;bottom:9px;font:11px var(--mono);color:var(--dim)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cmmsg{min-height:1.2em;font-size:14px;margin-top:-4px}
+.cmmsg.ok{color:var(--g)}.cmmsg.err{color:#fb7185}
+.cmrules{font-size:12px;color:var(--dim);margin-top:-8px}
+#cmsend[disabled]{opacity:.6;pointer-events:none}
+.cm-summary{display:flex;align-items:center;gap:34px;padding:20px 26px;margin-bottom:16px}
+.cm-summary strong{display:block;font-family:var(--head);font-size:30px;line-height:1.1}
+.cm-summary span{font-size:13px;color:var(--muted)}
+.sumstars{margin-left:auto;font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,var(--a) var(--pct,0%),rgba(255,255,255,.15) var(--pct,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm-list{display:grid;gap:12px}
+.cm{display:flex;gap:16px;padding:20px 22px;animation:tabin .4s ease}
+.av{flex:none;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font:700 18px var(--head);color:#05070d;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.cm-body{min-width:0;flex:1}
+.cm-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+.cm-top b{font-size:15px}
+.cm-top .vchip{font:600 11px var(--mono);color:var(--c);padding:2px 8px;border-radius:6px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25)}
+.cm-top .st{color:var(--a);font-size:13px;letter-spacing:1px}
+.cm-top time{margin-left:auto;font-size:12px;color:var(--dim)}
+.cm-text{color:#c9d2e3;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-del{margin-top:10px;background:none;border:1px solid rgba(251,113,133,.4);color:#fb7185;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:8px;cursor:pointer}
+.cm-empty{padding:40px 24px;text-align:center;color:var(--muted)}
+.cm-empty .big{font-size:36px;margin-bottom:8px}
+.skel{height:92px;border-radius:var(--r);background:linear-gradient(90deg,var(--glass) 25%,rgba(255,255,255,.07) 50%,var(--glass) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (max-width:980px){.cm-layout{grid-template-columns:1fr}.cm-form{position:static}.tab svg{display:none}.tab{padding:8px 12px}}
+.tab,.brand{white-space:nowrap}
+@media (max-width:880px){
+  nav .inner{height:auto;flex-wrap:wrap;padding:10px;gap:10px}
+  .tabs{order:3;width:100%}
+  .tab{flex:1;justify-content:center;padding:8px 4px}
+  .hero{padding-top:170px}
+  section.first{padding-top:170px}
+}
+@media (max-width:620px){.tab svg{display:none}.tab{font-size:12px;padding:8px 4px}.cm-summary{gap:20px;padding:16px 18px}.cm{padding:16px}.cm-top time{margin-left:0;width:100%}}
+
 /* ===== GUIA "COMO USAR" ===== */
 .guide{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .gstep{display:flex;gap:20px;padding:26px}
@@ -328,6 +378,7 @@ section.first{padding-top:160px}
       <a href="#resumo" class="tab" data-go="resumo" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 12 3l9 9M5 10v10h14V10"/></svg><span data-i18n="t0">Resumo</span></a>
       <a href="#como-usar" class="tab" data-go="como-usar" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="t1">Como usar</span></a>
       <a href="#download" class="tab" data-go="download" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-i18n="t2">Download</span></a>
+      <a href="#comentarios" class="tab" data-go="comentarios" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-ct="tab">Comentários</span></a>
     </div>
     <div class="navright">
       <button class="langbtn" id="langbtn" aria-label="Idioma / Language / Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><b>PT</b></button>
@@ -690,6 +741,55 @@ section.first{padding-top:160px}
   </div>
 </section>
 
+<section id="comentarios" class="first" data-tab="comentarios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-ct="eyebrow">Comunidade</div>
+      <h2 data-ct="title" data-html>O que a galera está <span class="gtext">dizendo</span></h2>
+      <p data-ct="sub">Já jogou com o Co-op Local? Conta como foi! Não precisa de conta, é só escolher um nome.</p>
+    </div>
+
+    <div class="cm-layout">
+      <form class="card cm-form" id="cmform" novalidate>
+        <h3 data-ct="formTitle">Deixe seu comentário</h3>
+        <label class="fld"><span data-ct="name">Seu nome</span>
+          <input id="cmname" maxlength="24" autocomplete="nickname" required data-ph="namePh" placeholder="Ex.: Steve_BR">
+        </label>
+        <div class="row2">
+          <div class="fld"><span data-ct="rating">Nota</span>
+            <div class="stars" id="cmstars" role="radiogroup">
+              <button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button>
+            </div>
+          </div>
+          <label class="fld"><span data-ct="version">Versão</span>
+            <select id="cmver"><option value="" data-ct="verAny">—</option><option>26.2</option><option>1.21.11</option><option>1.21.8</option></select>
+          </label>
+        </div>
+        <label class="fld"><span data-ct="text">Comentário</span>
+          <textarea id="cmtext" maxlength="600" rows="5" required data-ph="textPh" placeholder="O que achou do mod?"></textarea>
+          <small class="count"><b id="cmcount">0</b>/600</small>
+        </label>
+        <input class="hp" id="cmhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" id="cmsend" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+          <span data-ct="send">Publicar comentário</span>
+        </button>
+        <p class="cmmsg" id="cmmsg" role="status"></p>
+        <p class="cmrules" data-ct="rules">Seja gentil: palavrões, ofensas e links são bloqueados.</p>
+      </form>
+
+      <div>
+        <div class="cm-summary card" id="cmsum">
+          <div><strong id="cmtotal">0</strong><span data-ct="total">comentários</span></div>
+          <div><strong id="cmavg">–</strong><span data-ct="avg">nota média</span></div>
+          <div class="sumstars" id="cmavgstars">★★★★★</div>
+        </div>
+        <div class="cm-list" id="cmlist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span class="mono">© 2026 Co-op Local · MIT</span>
@@ -842,12 +942,13 @@ document.addEventListener('pointermove',e=>{
 
 // ---- Abas: Resumo / Como usar / Download ----
 (function(){
-  const tabs=['resumo','como-usar','download'];
+  const tabs=['resumo','como-usar','download','comentarios'];
   function show(tab,targetId){
     document.querySelectorAll('[data-tab]').forEach(el=>el.classList.toggle('show',el.dataset.tab===tab));
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===tab));
     const t=targetId&&document.getElementById(targetId);
     if(t&&!t.classList.contains('first'))t.scrollIntoView();else scrollTo(0,0);
+    document.dispatchEvent(new CustomEvent('tabshow',{detail:tab}));
   }
   function route(hash,push){
     const id=(hash||'').replace('#','')||'resumo';
@@ -863,6 +964,98 @@ document.addEventListener('pointermove',e=>{
   });
   addEventListener('popstate',()=>route(location.hash,false));
   route(location.hash,false);
+})();
+
+// ---- Comentários (sem login, só o nome) ----
+(function(){
+  const API=/netlify\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'/api/comments':'https://cooplocal.netlify.app/api/comments';
+  const C={
+    pt:{tab:'Comentários',eyebrow:'Comunidade',title:'O que a galera está <span class="gtext">dizendo</span>',sub:'Já jogou com o Co-op Local? Conta como foi! Não precisa de conta, é só escolher um nome.',formTitle:'Deixe seu comentário',name:'Seu nome',namePh:'Ex.: Steve_BR',rating:'Nota',version:'Versão',verAny:'—',text:'Comentário',textPh:'O que achou do mod?',send:'Publicar comentário',rules:'Seja gentil: palavrões, ofensas e links são bloqueados.',total:'comentários',total1:'comentário',avg:'nota média',
+      sending:'Enviando...',ok:'Comentário publicado! Valeu! 🎉',empty:'Ninguém comentou ainda.',emptySub:'Seja o primeiro!',loadErr:'Não foi possível carregar os comentários agora.',
+      err:{name:'Escolha um nome com pelo menos 2 letras.',text:'Escreva um comentário com pelo menos 3 letras.',link:'Links não são permitidos.',bad:'Seu comentário tem palavras bloqueadas. Tenta de novo sem palavrão!',slow:'Calma! Espere alguns segundos antes de comentar de novo.',net:'Não deu pra enviar. Verifique sua internet e tente de novo.'},del:'Apagar',delQ:'Apagar este comentário?'},
+    en:{tab:'Comments',eyebrow:'Community',title:'What people are <span class="gtext">saying</span>',sub:'Played with Co-op Local? Tell us how it went! No account needed — just pick a name.',formTitle:'Leave a comment',name:'Your name',namePh:'e.g. Steve_US',rating:'Rating',version:'Version',verAny:'—',text:'Comment',textPh:'What did you think of the mod?',send:'Post comment',rules:'Be kind: swearing, insults and links are blocked.',total:'comments',total1:'comment',avg:'average rating',
+      sending:'Sending...',ok:'Comment posted! Thanks! 🎉',empty:'No comments yet.',emptySub:'Be the first!',loadErr:'Couldn\'t load comments right now.',
+      err:{name:'Pick a name with at least 2 letters.',text:'Write a comment with at least 3 letters.',link:'Links are not allowed.',bad:'Your comment has blocked words. Try again without swearing!',slow:'Easy! Wait a few seconds before commenting again.',net:'Couldn\'t send. Check your connection and try again.'},del:'Delete',delQ:'Delete this comment?'},
+    es:{tab:'Comentarios',eyebrow:'Comunidad',title:'Lo que la gente está <span class="gtext">diciendo</span>',sub:'¿Ya jugaste con Co-op Local? ¡Cuéntanos qué tal! No necesitas cuenta, solo elige un nombre.',formTitle:'Deja tu comentario',name:'Tu nombre',namePh:'Ej.: Steve_ES',rating:'Nota',version:'Versión',verAny:'—',text:'Comentario',textPh:'¿Qué te pareció el mod?',send:'Publicar comentario',rules:'Sé amable: las groserías, insultos y enlaces están bloqueados.',total:'comentarios',total1:'comentario',avg:'nota media',
+      sending:'Enviando...',ok:'¡Comentario publicado! ¡Gracias! 🎉',empty:'Nadie ha comentado todavía.',emptySub:'¡Sé el primero!',loadErr:'No se pudieron cargar los comentarios ahora.',
+      err:{name:'Elige un nombre con al menos 2 letras.',text:'Escribe un comentario con al menos 3 letras.',link:'No se permiten enlaces.',bad:'Tu comentario tiene palabras bloqueadas. ¡Inténtalo sin groserías!',slow:'¡Calma! Espera unos segundos antes de comentar otra vez.',net:'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'},del:'Borrar',delQ:'¿Borrar este comentario?'}
+  };
+  const L=()=>C[window.LANG]||C.pt;
+  const $=id=>document.getElementById(id);
+  const form=$('cmform'),list=$('cmlist'),msg=$('cmmsg'),send=$('cmsend'),nameI=$('cmname'),textI=$('cmtext'),verI=$('cmver');
+  let rating=0,data=null,loading=false,loadFailed=false;
+  const COLORS=['#4ade80','#22d3ee','#fbbf24','#f472b6','#a78bfa','#fb923c','#34d399','#60a5fa'];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const color=n=>{let h=0;for(const ch of n)h=(h*31+ch.codePointAt(0))>>>0;return COLORS[h%COLORS.length]};
+  let adminKey=null;try{adminKey=localStorage.getItem('cooplocal-admin')}catch(e){}
+
+  function ago(t){
+    const rtf=new Intl.RelativeTimeFormat(document.documentElement.lang,{numeric:'auto'});
+    const s=Math.min(0,Math.round((t-Date.now())/1000)),a=Math.abs(s);
+    if(a<60)return rtf.format(s,'second');if(a<3600)return rtf.format(Math.round(s/60),'minute');
+    if(a<86400)return rtf.format(Math.round(s/3600),'hour');if(a<2592000)return rtf.format(Math.round(s/86400),'day');
+    if(a<31536000)return rtf.format(Math.round(s/2592000),'month');return rtf.format(Math.round(s/31536000),'year');
+  }
+  function texts(){
+    const l=L();
+    document.querySelectorAll('[data-ct]').forEach(el=>{const v=l[el.dataset.ct];if(v==null)return;if(el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v});
+    document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=l[el.dataset.ph]);
+  }
+  function renderList(){
+    const l=L();
+    if(loading&&!data){list.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
+    if(loadFailed&&!data){list.innerHTML=`<div class="card cm-empty"><div class="big">📡</div>${esc(l.loadErr)}</div>`;return}
+    const cs=data||[];
+    $('cmtotal').textContent=cs.length;
+    document.querySelector('#cmsum [data-ct="total"]').textContent=cs.length===1?l.total1:l.total;
+    const rated=cs.filter(c=>c.rating>0);
+    const avg=rated.length?rated.reduce((a,c)=>a+c.rating,0)/rated.length:0;
+    $('cmavg').textContent=rated.length?avg.toFixed(1).replace('.',window.LANG==='en'?'.':','):'–';
+    $('cmavgstars').style.setProperty('--pct',(avg/5*100)+'%');
+    if(!cs.length){list.innerHTML=`<div class="card cm-empty"><div class="big">💬</div><strong>${esc(l.empty)}</strong><br>${esc(l.emptySub)}</div>`;return}
+    list.innerHTML=cs.map(c=>`<article class="card cm"><span class="av" style="background:${color(c.name)}">${esc([...c.name][0].toUpperCase())}</span><div class="cm-body"><div class="cm-top"><b>${esc(c.name)}</b>${c.version?`<span class="vchip">MC ${esc(c.version)}</span>`:''}${c.rating?`<span class="st">${'★'.repeat(c.rating)}</span>`:''}<time datetime="${new Date(c.t).toISOString()}">${esc(ago(c.t))}</time></div><div class="cm-text">${esc(c.text)}</div>${adminKey?`<button class="cm-del" data-id="${esc(c.id)}">${esc(l.del)}</button>`:''}</div></article>`).join('');
+  }
+  async function load(){
+    if(loading)return;loading=true;loadFailed=false;renderList();
+    try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;data=(await r.json()).comments||[]}
+    catch(e){loadFailed=true}
+    loading=false;renderList();
+  }
+  function setStars(v){rating=v;$('cmstars').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v<=v))}
+  $('cmstars').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStars(+b.dataset.v===rating?0:+b.dataset.v)});
+  $('cmstars').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)$('cmstars').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=+b.dataset.v))});
+  $('cmstars').addEventListener('mouseleave',()=>setStars(rating));
+  textI.addEventListener('input',()=>$('cmcount').textContent=textI.value.length);
+  try{nameI.value=localStorage.getItem('cooplocal-name')||''}catch(e){}
+  function say(t,ok){msg.textContent=t;msg.className='cmmsg '+(ok?'ok':'err')}
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const l=L();
+    const name=nameI.value.trim(),text=textI.value.trim();
+    if(name.length<2)return say(l.err.name);
+    if(text.length<3)return say(l.err.text);
+    send.disabled=true;say(l.sending,true);msg.className='cmmsg';
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,text,rating,version:verI.value,website:$('cmhp').value})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)return say(l.err[j.error]||l.err.net);
+      try{localStorage.setItem('cooplocal-name',name)}catch(e){}
+      if(j.comment){data=[j.comment,...(data||[])];renderList()}
+      textI.value='';$('cmcount').textContent='0';setStars(0);say(l.ok,true);
+    }catch(err){say(l.err.net)}
+    finally{send.disabled=false}
+  });
+  list.addEventListener('click',async e=>{
+    const b=e.target.closest('.cm-del');if(!b||!adminKey)return;
+    if(!confirm(L().delQ))return;
+    const r=await fetch(API+'?id='+encodeURIComponent(b.dataset.id),{method:'DELETE',headers:{'x-admin-key':adminKey}});
+    if(r.ok){data=data.filter(c=>c.id!==b.dataset.id);renderList()}else alert('Erro '+r.status);
+  });
+  // modo moderador: abrir o site com #admin no fim do endereço
+  if(location.hash==='#admin'){const k=prompt('Chave de moderador:');if(k){adminKey=k;try{localStorage.setItem('cooplocal-admin',k)}catch(e){}}history.replaceState(null,'','#comentarios');document.querySelector('[data-go=comentarios]').click()}
+  document.addEventListener('langchange',()=>{texts();renderList()});
+  document.addEventListener('tabshow',e=>{if(e.detail==='comentarios'&&!data)load()});
+  texts();
+  if($('comentarios').classList.contains('show'))load();
 })();
 </script>
 </body>

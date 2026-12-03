@@ -1,0 +1,14 @@
+{
+  "name": "coop-local-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.22.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}
