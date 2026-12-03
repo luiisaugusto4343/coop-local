@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Co-op Local — Download</title>
+<meta name="description" content="Co-op Local: jogue Minecraft Java com até 4 pessoas no mesmo PC, com controles, tela dividida ou um monitor para cada jogador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d;
+  --bg-2:#080b14;
+  --glass:rgba(255,255,255,.035);
+  --glass-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --text:#e8edf7;
+  --muted:#8b95ad;
+  --dim:#5b6480;
+  --g:#4ade80; --c:#22d3ee; --v:#a78bfa; --a:#fbbf24; --p:#f472b6;
+  --p1:#4ade80; --p2:#22d3ee; --p3:#fbbf24; --p4:#f472b6;
+  --grad:linear-gradient(100deg,#4ade80 0%,#22d3ee 45%,#a78bfa 100%);
+  --r:18px;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --head:"Space Grotesk",Inter,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+code{font-family:var(--mono);font-size:.86em;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#cfe9ff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
+.mono{font-family:var(--mono)}
+.gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* fundo global */
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.55}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.orb.o1{width:520px;height:520px;background:#16a34a;top:-180px;left:-120px}
+.orb.o2{width:480px;height:480px;background:#0891b2;top:-120px;right:-140px;animation-delay:-6s}
+.orb.o3{width:420px;height:420px;background:#7c3aed;top:55%;left:60%;opacity:.22;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+
+/* NAV */
+nav{position:fixed;top:14px;left:0;right:0;z-index:50}
+nav .bar{max-width:1180px;margin:0 auto;padding:0 24px}
+nav .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px;padding:0 10px 0 18px;border-radius:16px;background:rgba(8,11,20,.6);backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);box-shadow:0 10px 40px -20px rgba(0,0,0,.8)}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--head);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo{width:28px;height:28px;display:grid;grid-template-columns:1fr 1fr;gap:3px;filter:drop-shadow(0 0 10px rgba(74,222,128,.5))}
+.logo i{border-radius:4px}
+.logo i:nth-child(1){background:var(--p1)}.logo i:nth-child(2){background:var(--p2)}.logo i:nth-child(3){background:var(--p3)}.logo i:nth-child(4){background:var(--p4)}
+.navlinks{display:flex;gap:4px;font-size:14px;color:var(--muted)}
+.navlinks a{padding:8px 14px;border-radius:10px;transition:.2s}
+.navlinks a:hover{color:var(--text);background:var(--glass-2)}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;border:0;cursor:pointer;border-radius:12px;padding:14px 24px;transition:transform .2s,box-shadow .2s,background .2s;font-family:inherit;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-primary{color:#04120a;background:linear-gradient(100deg,#4ade80,#22d3ee);box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 10px 40px -8px rgba(34,211,238,.55),0 4px 20px -6px rgba(74,222,128,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 16px 50px -8px rgba(34,211,238,.75),0 6px 24px -6px rgba(74,222,128,.8)}
+.btn-ghost{color:var(--text);background:var(--glass-2);border:1px solid var(--line-2);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:14px;border-radius:10px}
+
+/* HERO */
+.hero{position:relative;padding:150px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;padding:7px 14px 7px 8px;border-radius:99px;background:var(--glass-2);border:1px solid var(--line-2);color:var(--muted)}
+.chip b{font-weight:600;color:#04120a;background:var(--g);padding:2px 8px;border-radius:99px;font-size:11px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-family:var(--head);font-size:clamp(44px,6.2vw,78px);line-height:.98;letter-spacing:-.045em;font-weight:700;margin:24px 0 22px}
+.lead{font-size:18px;color:var(--muted);max-width:500px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 30px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust i{width:6px;height:6px;border-radius:2px;background:var(--g)}
+
+.stage{position:relative;perspective:1600px}
+.monitor{position:relative;border-radius:18px;padding:10px;background:linear-gradient(160deg,#1a2030,#0a0d16);border:1px solid var(--line-2);transform:rotateY(-10deg) rotateX(4deg);transform-style:preserve-3d;box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 80px -20px rgba(34,211,238,.35);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.stage:hover .monitor{transform:rotateY(-4deg) rotateX(2deg)}
+.monitor::after{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:linear-gradient(140deg,rgba(74,222,128,.6),transparent 40%,transparent 60%,rgba(167,139,250,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.screen{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000}
+.view{position:relative;overflow:hidden}
+.view canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.view::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);pointer-events:none}
+.ptag{position:absolute;top:7px;left:7px;font-family:var(--mono);font-size:10px;font-weight:600;padding:3px 8px;border-radius:5px;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;align-items:center;gap:6px;z-index:2}
+.ptag i{width:7px;height:7px;border-radius:2px;box-shadow:0 0 8px currentColor}
+.hotbar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:1px;background:rgba(0,0,0,.5);padding:2px;border:1px solid rgba(255,255,255,.25);z-index:2}
+.hotbar b{width:10px;height:10px;border:1px solid rgba(255,255,255,.18)}
+.hotbar b.sel{border-color:#fff}
+.cross{position:absolute;top:50%;left:50%;width:10px;height:10px;transform:translate(-50%,-50%);z-index:2}
+.cross::before,.cross::after{content:"";position:absolute;background:rgba(255,255,255,.85)}
+.cross::before{left:4px;top:0;width:2px;height:10px}.cross::after{top:4px;left:0;width:10px;height:2px}
+.toast{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-size:12.5px;background:rgba(12,16,28,.78);backdrop-filter:blur(14px);border:1px solid var(--line-2);box-shadow:0 20px 40px -15px rgba(0,0,0,.8);animation:bob 6s ease-in-out infinite;z-index:3}
+.toast small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.toast .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.toast .ic svg{width:17px;height:17px}
+.toast.t1{left:-34px;bottom:58px}
+.toast.t2{right:-22px;top:-22px;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* STATS */
+.stats{margin-top:40px}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--glass);backdrop-filter:blur(10px);overflow:hidden}
+.stat{padding:26px 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-family:var(--head);font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* SECTIONS */
+section{padding:110px 0;scroll-margin-top:40px}
+.sec-head{max-width:660px;margin-bottom:52px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--c);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--c)}
+h2{font-family:var(--head);font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin-bottom:16px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* cards com brilho que segue o mouse */
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .3s,transform .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-20%),rgba(34,211,238,.10),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:var(--line-2)}
+
+/* DOWNLOAD */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dl{padding:28px;display:flex;flex-direction:column;gap:22px}
+.dl:hover{transform:translateY(-4px)}
+.dl.featured{background:linear-gradient(180deg,rgba(74,222,128,.08),rgba(34,211,238,.03) 50%,var(--glass));border-color:rgba(74,222,128,.35);box-shadow:0 30px 80px -30px rgba(74,222,128,.35)}
+.dl.featured::after{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--g),var(--c),transparent)}
+.dl-top{display:flex;align-items:center;justify-content:space-between}
+.ver{font-family:var(--head);font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.ver small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.badge{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#04120a;background:var(--g);padding:5px 10px;border-radius:99px;box-shadow:0 0 20px rgba(74,222,128,.5)}
+.badge.soft{background:var(--glass-2);color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.file{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:#cfe9ff}
+.file svg{width:18px;height:18px;color:var(--c);flex:none}
+.file span{margin-left:auto;color:var(--dim)}
+.specs{list-style:none;display:grid;gap:12px;font-size:14px}
+.specs li{display:flex;justify-content:space-between;gap:10px}
+.specs li span:first-child{color:var(--muted)}
+.specs li span:last-child{font-family:var(--mono);font-size:13px}
+.dl .btn{margin-top:auto;width:100%}
+.note{margin-top:24px;display:flex;gap:16px;align-items:center;padding:18px 22px;font-size:14.5px;color:var(--muted)}
+.note .ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(167,139,250,.12);color:var(--v)}
+.note .ic svg{width:20px;height:20px}
+.note strong{color:var(--text)}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.feat{padding:30px}
+.feat.s3{grid-column:span 3}.feat.s2{grid-column:span 2}.feat.s4{grid-column:span 4}
+.feat .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:22px;border:1px solid var(--line-2)}
+.feat .ico svg{width:22px;height:22px}
+.feat h3{font-family:var(--head);font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.mode{text-align:center}
+.mini{aspect-ratio:16/10;border-radius:8px;overflow:hidden;display:grid;gap:3px;padding:3px;background:rgba(0,0,0,.45);border:1px solid var(--line-2);margin-bottom:9px}
+.mini i{display:block;border-radius:3px;opacity:.85}
+.mode span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.pads{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pad{font-family:var(--mono);font-size:12px;padding:7px 12px;border-radius:9px;background:rgba(0,0,0,.3);border:1px solid var(--line-2)}
+.skins{display:flex;gap:10px;margin-top:22px}
+.skin{width:38px;height:56px;border-radius:6px;position:relative;border:1px solid var(--line-2);overflow:hidden}
+.skin::before{content:"";position:absolute;left:9px;top:5px;width:18px;height:16px;background:#e0b48a;border-radius:2px}
+.skin::after{content:"";position:absolute;left:6px;top:23px;width:24px;height:30px;background:currentColor;border-radius:2px}
+.kbd{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:22px}
+.kbd b{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);font:600 10px var(--mono);display:grid;place-items:center;color:var(--muted)}
+.kbd b.on{background:rgba(34,211,238,.18);border-color:var(--c);color:#fff;box-shadow:0 0 14px rgba(34,211,238,.4)}
+
+/* INSTALL */
+.install{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:18px;padding:20px 22px}
+.step .n{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:600 14px var(--mono);color:var(--c);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3)}
+.step h3{font-size:16px;margin-bottom:3px}
+.step p{font-size:14px;color:var(--muted)}
+.term{border-radius:var(--r);background:#070a12;border:1px solid var(--line-2);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 60px -30px rgba(34,211,238,.4);position:sticky;top:100px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a3142}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:10px;font:12px var(--mono);color:var(--dim)}
+.term pre{padding:22px;font:13px/1.85 var(--mono);color:#b8c4dc;white-space:pre-wrap;word-break:break-word;min-height:330px}
+.term .pr{color:var(--g)}.term .cm{color:var(--dim)}.term .ok{color:var(--c)}.term .hl{color:#fff}
+.caret{display:inline-block;width:8px;height:15px;background:var(--g);vertical-align:-2px;animation:pulse 1s steps(1) infinite}
+
+/* CONTROLS */
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.ctabs{display:flex;gap:6px;padding:6px;border-bottom:1px solid var(--line)}
+.ctabs button{flex:1;background:none;border:0;color:var(--muted);font:600 14px Inter,sans-serif;padding:11px;cursor:pointer;border-radius:10px;transition:.2s}
+.ctabs button:hover{color:var(--text)}
+.ctabs button.on{color:var(--text);background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:11px 22px;font-size:14px;border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:rgba(255,255,255,.02)}
+.key{font:600 12px var(--mono);min-width:32px;height:28px;padding:0 9px;border-radius:8px;display:inline-grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line-2);box-shadow:inset 0 -2px 0 rgba(0,0,0,.4)}
+.checklist{list-style:none;display:grid;gap:16px;margin-top:28px}
+.checklist li{display:flex;gap:14px;color:var(--muted);font-size:15px}
+.checklist li .ck{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(74,222,128,.12);color:var(--g)}
+.checklist li .ck svg{width:14px;height:14px}
+.checklist strong{color:var(--text)}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{padding:0 24px}
+summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:400 18px var(--mono);color:var(--c);background:rgba(34,211,238,.08);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:15px;padding-bottom:22px;margin-top:-6px}
+
+/* CTA */
+.cta{position:relative;border-radius:28px;padding:72px 56px;text-align:center;overflow:hidden;border:1px solid var(--line-2);background:radial-gradient(600px 300px at 50% 0%,rgba(34,211,238,.22),transparent 70%),radial-gradient(500px 300px at 20% 100%,rgba(74,222,128,.18),transparent 70%),radial-gradient(500px 300px at 85% 100%,rgba(167,139,250,.2),transparent 70%),#070a12}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000,transparent 70%);opacity:.6}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(36px,5vw,60px)}
+.cta p{color:var(--muted);font-size:18px;margin-bottom:32px}
+footer{padding:50px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:110px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){.orb,.toast{animation:none}}
+
+/* ===== ABAS ===== */
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);transition:color .2s,background .2s}
+.tab svg{width:16px;height:16px}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line-2),0 0 20px -6px rgba(34,211,238,.5)}
+.tab.on svg{color:var(--c)}
+[data-tab]{display:none}
+[data-tab].show{display:block;animation:tabin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tabin{from{opacity:0;transform:translateY(12px)}}
+section.first{padding-top:160px}
+
+/* ===== GUIA "COMO USAR" ===== */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gstep{display:flex;gap:20px;padding:26px}
+.gstep.wide{grid-column:1/-1}
+.gstep .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 16px var(--mono);color:#04120a;background:linear-gradient(135deg,var(--g),var(--c));box-shadow:0 0 20px -4px rgba(34,211,238,.6)}
+.gstep h3{font-family:var(--head);font-size:19px;letter-spacing:-.015em;margin-bottom:6px}
+.gstep p{color:var(--muted);font-size:14.5px}
+.gstep p strong{color:var(--text)}
+.gstep em{color:#cfe9ff;font-style:normal}
+.gstep .key{height:24px;min-width:26px;font-size:11px;vertical-align:1px}
+.ui{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:14px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.mcbtn{font:600 12px var(--mono);color:#fff;padding:7px 12px;background:#5a5f6b;border:2px solid;border-color:#8a8f9b #2a2d35 #2a2d35 #8a8f9b;text-shadow:1px 1px 0 #2a2d35;border-radius:2px}
+.mcbtn.go{background:#3c8a2c;border-color:#6cc25a #1d4a14 #1d4a14 #6cc25a}
+.mcbtn.on{outline:2px solid var(--c);outline-offset:1px}
+.uimsg{font:12px var(--mono);color:var(--g);align-self:center}
+.uikey{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding-right:8px}
+
+@media (max-width:980px){
+  .guide{grid-template-columns:1fr}
+  nav .inner{padding:0 6px 0 14px}
+  .navcta{display:none}
+  section.first{padding-top:130px}
+}
+@media (max-width:620px){
+  nav .inner{height:auto;flex-wrap:wrap;padding:10px;gap:10px}
+  .tabs{width:100%}
+  .tab{flex:1;justify-content:center;padding:8px 6px;font-size:13px}
+  .hero{padding-top:170px}
+  section.first{padding-top:170px}
+  .gstep{flex-direction:column;gap:14px;padding:22px}
+}
+.hero .wrap.stats{display:block}
+
+@media (max-width:980px){
+  .hero .wrap,.ctrl,.install{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .dl-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .feat.s2,.feat.s3,.feat.s4{grid-column:auto}
+  .stats .grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .navlinks{display:none}
+  .monitor{transform:none}
+  .toast.t1{left:-6px}.toast.t2{right:-6px}
+  .term{position:static}
+}
+@media (max-width:560px){
+  .wrap,nav .bar{padding:0 16px}
+  section{padding:80px 0}
+  .modes{grid-template-columns:1fr 1fr}
+  .cta{padding:48px 22px}
+  .toast{display:none}
+  .stat{padding:20px}
+  .stat strong{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="bar"><div class="inner">
+    <a href="#" class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Co-op Local</a>
+    <div class="tabs" role="tablist">
+      <a href="#resumo" class="tab" data-go="resumo" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 12 3l9 9M5 10v10h14V10"/></svg>Resumo</a>
+      <a href="#como-usar" class="tab" data-go="como-usar" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Como usar</a>
+      <a href="#download" class="tab" data-go="download" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download</a>
+    </div>
+    <a href="#download" class="btn btn-primary btn-sm navcta">Baixar</a>
+  </div></div>
+</nav>
+
+<header class="hero" data-tab="resumo">
+  <div class="wrap">
+    <div>
+      <span class="chip"><b>v1.9.4</b><span class="live"></span>Disponível para Fabric</span>
+      <h1>Um PC.<br>Quatro jogadores.<br><span class="gtext">Zero limites.</span></h1>
+      <p class="lead">O Co-op Local transforma seu Minecraft Java num multiplayer de sofá: cada amigo pega um controle e entra no seu mundo — em tela dividida ou num monitor só dele.</p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Baixar grátis
+        </a>
+        <a href="#como-usar" class="btn btn-ghost">Como usar</a>
+      </div>
+      <div class="trust">
+        <span><i></i>Open source · MIT</span>
+        <span><i style="background:var(--c)"></i>MC 1.21.8 · 1.21.11 · 26.2</span>
+        <span><i style="background:var(--v)"></i>Client-side</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="monitor"><div class="screen" id="screen"></div></div>
+      <div class="toast t2">
+        <span class="ic" style="background:rgba(34,211,238,.15);color:var(--c)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg></span>
+        <div>Controle conectado<small>Player 2 · Xbox</small></div>
+      </div>
+      <div class="toast t1">
+        <span class="ic" style="background:rgba(74,222,128,.15);color:var(--g)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div>4 jogadores no mundo<small>modo tela dividida</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="grid">
+      <div class="stat"><strong class="gtext" data-count="4">4</strong><span>jogadores no mesmo PC</span></div>
+      <div class="stat"><strong data-count="3">3</strong><span>versões do Minecraft</span></div>
+      <div class="stat"><strong>0</strong><span>contas extras necessárias</span></div>
+      <div class="stat"><strong>110<span style="font-size:18px;color:var(--muted)"> KB</span></strong><span>leve de verdade</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="download" class="first" data-tab="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Download</div>
+      <h2>Escolha sua <span class="gtext">versão</span></h2>
+      <p>Pegue o arquivo que bate com a versão do Minecraft que você joga. Na dúvida, olhe o número no perfil Fabric do launcher.</p>
+    </div>
+
+    <div class="dl-grid">
+      <article class="card dl featured">
+        <div class="dl-top"><div class="ver"><small>Minecraft Java</small>26.2</div><span class="badge">Mais recente</span></div>
+        <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>coop-local-26.2.jar<span>110 KB</span></div>
+        <ul class="specs">
+          <li><span>Versão do mod</span><span>1.9.4</span></li>
+          <li><span>Java</span><span>25+</span></li>
+          <li><span>Fabric Loader</span><span>0.19.5+</span></li>
+        </ul>
+        <a class="btn btn-primary" href="https://github.com/luiisaugusto4343/coop-local/releases/download/v1.9.4/coop-local-26.2.jar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Baixar para 26.2
+        </a>
+      </article>
+
+      <article class="card dl">
+        <div class="dl-top"><div class="ver"><small>Minecraft Java</small>1.21.11</div><span class="badge soft">Estável</span></div>
+        <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>coop-local-1.21.11.jar<span>103 KB</span></div>
+        <ul class="specs">
+          <li><span>Versão do mod</span><span>1.9.4</span></li>
+          <li><span>Java</span><span>21+</span></li>
+          <li><span>Fabric Loader</span><span>0.19.5+</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/luiisaugusto4343/coop-local/releases/download/v1.9.4/coop-local-1.21.11.jar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Baixar para 1.21.11
+        </a>
+      </article>
+
+      <article class="card dl">
+        <div class="dl-top"><div class="ver"><small>Minecraft Java</small>1.21.8</div><span class="badge soft">Estável</span></div>
+        <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>coop-local-1.21.8.jar<span>103 KB</span></div>
+        <ul class="specs">
+          <li><span>Versão do mod</span><span>1.9.4</span></li>
+          <li><span>Java</span><span>21+</span></li>
+          <li><span>Fabric Loader</span><span>0.19.5+</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/luiisaugusto4343/coop-local/releases/download/v1.9.4/coop-local-1.21.8.jar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Baixar para 1.21.8
+        </a>
+      </article>
+    </div>
+
+    <div class="card note">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+      <div><strong>Precisa também do Fabric API.</strong> O Co-op Local depende do Fabric API na mesma versão do jogo — coloque os dois na pasta <code>mods</code>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" data-tab="resumo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Recursos</div>
+      <h2>O sofá-coop que o<br><span class="gtext">Java nunca teve.</span></h2>
+      <p>Sem outro PC, sem outra conta paga, sem servidor. Liga o controle e joga.</p>
+    </div>
+
+    <div class="bento">
+      <div class="card feat s4">
+        <div class="ico" style="background:rgba(34,211,238,.1);color:var(--c)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 4v14M3 11h18M8 21h8"/></svg></div>
+        <h3>Tela dividida ou um monitor para cada</h3>
+        <p>Todo mundo na mesma tela, como no Bedrock — ou mande cada jogador para um monitor diferente.</p>
+        <div class="modes">
+          <div class="mode"><div class="mini" style="grid-template-columns:1fr 1fr"><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i></div><span>Lado a lado</span></div>
+          <div class="mode"><div class="mini" style="grid-template-rows:1fr 1fr"><i style="background:var(--p1)"></i><i style="background:var(--p3)"></i></div><span>Cima / baixo</span></div>
+          <div class="mode"><div class="mini" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr"><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i></div><span>4 jogadores</span></div>
+          <div class="mode"><div class="mini" style="grid-template-columns:1fr 1fr;gap:8px;background:transparent;border:0;padding:0"><i style="background:var(--p1);border:1px solid var(--line-2)"></i><i style="background:var(--p2);border:1px solid var(--line-2)"></i></div><span>2 monitores</span></div>
+        </div>
+      </div>
+
+      <div class="card feat s2">
+        <div class="ico" style="background:rgba(251,191,36,.1);color:var(--a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg></div>
+        <h3>Qualquer controle</h3>
+        <p>Detecta o tipo e mostra os botões certos.</p>
+        <div class="pads"><span class="pad">Xbox</span><span class="pad">PlayStation</span><span class="pad">Switch</span></div>
+      </div>
+
+      <div class="card feat s2">
+        <div class="ico" style="background:rgba(74,222,128,.1);color:var(--g)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-5-6"/></svg></div>
+        <h3>Sem conta extra</h3>
+        <p>Os jogadores 2, 3 e 4 entram como <code>Nome_2</code>, <code>Nome_3</code>, <code>Nome_4</code> — automático.</p>
+      </div>
+
+      <div class="card feat s2">
+        <div class="ico" style="background:rgba(244,114,182,.1);color:var(--p)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.4 14.5 16 10 4 20M3 3h18v18H3z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg></div>
+        <h3>Skin para cada um</h3>
+        <p>Use um PNG do PC (<code>_slim</code> = braço fino). Todas as telas veem.</p>
+        <div class="skins"><span class="skin" style="color:var(--p1)"></span><span class="skin" style="color:var(--p2)"></span><span class="skin" style="color:var(--p3)"></span><span class="skin" style="color:var(--p4)"></span></div>
+      </div>
+
+      <div class="card feat s2">
+        <div class="ico" style="background:rgba(167,139,250,.1);color:var(--v)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div>
+        <h3>Controles do seu jeito</h3>
+        <p>Remapeie botões, ajuste a câmera, inverta o Y e configure até as teclas de outros mods.</p>
+      </div>
+
+      <div class="card feat s3">
+        <div class="ico" style="background:rgba(34,211,238,.1);color:var(--c)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></svg></div>
+        <h3>Teclado virtual e chat</h3>
+        <p>Quem está no controle digita no chat e em placas pelo teclado na tela. Inventário com cursor no analógico.</p>
+        <div class="kbd" id="kbd"></div>
+      </div>
+
+      <div class="card feat s3">
+        <div class="ico" style="background:rgba(74,222,128,.1);color:var(--g)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+        <h3>Fala a sua língua</h3>
+        <p>Interface em português (BR e PT), inglês e espanhol (7 variantes regionais).</p>
+        <div class="pads"><span class="pad">pt_BR</span><span class="pad">pt_PT</span><span class="pad">en_US</span><span class="pad">es_ES</span><span class="pad">es_MX</span><span class="pad">es_AR</span><span class="pad">+4</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar" class="first" data-tab="como-usar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Passo 1 · Instalação</div>
+      <h2>Como usar o <span class="gtext">Co-op Local</span></h2>
+      <p>Primeiro instale (2 minutos), depois veja abaixo como abrir os outros jogadores, escolher skins e configurar os controles.</p>
+    </div>
+    <div class="install">
+      <div class="steps">
+        <div class="card step"><span class="n">01</span><div><h3>Instale o Fabric</h3><p>Rode o instalador do Fabric e crie um perfil para a versão do seu jogo.</p></div></div>
+        <div class="card step"><span class="n">02</span><div><h3>Baixe os arquivos</h3><p>O Co-op Local (acima) e o Fabric API da mesma versão.</p></div></div>
+        <div class="card step"><span class="n">03</span><div><h3>Coloque na pasta <code>mods</code></h3><p>Aperte <code>Win + R</code>, digite <code>%appdata%\.minecraft</code> e solte os dois em <code>mods</code>.</p></div></div>
+        <div class="card step"><span class="n">04</span><div><h3>Aperte Co-op e jogue</h3><p>Conecte os controles, clique em <strong>Co-op</strong> no menu e depois em <strong>Jogar!</strong></p></div></div>
+      </div>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>.minecraft/mods</span></div>
+<pre id="term"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usar" data-tab="como-usar" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Passo 2 · Jogando</div>
+      <h2>Abrindo os outros <span class="gtext">jogadores</span></h2>
+      <p>Tudo acontece na tela <strong>Co-op</strong>, que o mod adiciona ao menu do jogo. Os nomes abaixo são exatamente os que aparecem lá.</p>
+    </div>
+
+    <div class="guide">
+      <article class="card gstep">
+        <span class="n">1</span>
+        <div>
+          <h3>Entre num mundo primeiro</h3>
+          <p>Abra seu mundo normalmente. Assim os outros jogadores conectam direto nele. Se abrir fora de um mundo, o mod avisa: <em>“Entre num mundo para ele conectar sozinho na próxima vez.”</em></p>
+        </div>
+      </article>
+
+      <article class="card gstep">
+        <span class="n">2</span>
+        <div>
+          <h3>Abra a tela Co-op</h3>
+          <p>No menu do jogo, clique no botão do mod. Ali aparece a lista de jogadores: o Player 1 é <em>“Você - teclado e mouse”</em>.</p>
+          <div class="ui"><span class="mcbtn">Co-op</span><span class="mcbtn">Skins</span><span class="mcbtn">Controles</span></div>
+        </div>
+      </article>
+
+      <article class="card gstep">
+        <span class="n">3</span>
+        <div>
+          <h3>Conecte os controles</h3>
+          <p>Ligue os controles (Xbox, PlayStation ou Switch) e clique em procurar. Cada jogador extra <strong>precisa</strong> de um controle, e cada controle só pode ser de um jogador.</p>
+          <div class="ui"><span class="mcbtn">Procurar controles</span><span class="uimsg">3 controle(s) encontrado(s).</span></div>
+        </div>
+      </article>
+
+      <article class="card gstep">
+        <span class="n">4</span>
+        <div>
+          <h3>Escolha o modo</h3>
+          <p><strong>Tela dividida:</strong> todos na mesma tela, como no Bedrock. Com 2 jogadores, escolha lado a lado ou cima/baixo. <strong>Outro monitor:</strong> abre um segundo Minecraft no monitor escolhido.</p>
+          <div class="ui"><span class="mcbtn">Modo: Tela dividida</span><span class="mcbtn">2 jogadores: Lado a lado</span><span class="mcbtn">Tela cheia: Sim</span></div>
+        </div>
+      </article>
+
+      <article class="card gstep">
+        <span class="n">5</span>
+        <div>
+          <h3>Aperte Jogar!</h3>
+          <p>O mod abre o Player 2 (e 3, e 4) com conta offline <code>SeuNome_2</code>, <code>_3</code>, <code>_4</code>. O status de cada um aparece como <em>Jogando</em> ou <em>Fora do jogo</em>. Use <span class="key">F11</span> para tela cheia.</p>
+          <div class="ui"><span class="mcbtn go">Jogar!</span><span class="mcbtn">Fechar</span></div>
+        </div>
+      </article>
+
+      <article class="card gstep">
+        <span class="n">6</span>
+        <div>
+          <h3>Escolha as skins</h3>
+          <p>Na tela <strong>Skins</strong>, cada jogador pode ficar igual ao Player 1, usar a skin original ou um arquivo PNG do PC. Termine o nome do arquivo em <code>_slim</code> para braço fino. Todas as telas veem a skin.</p>
+          <div class="ui"><span class="mcbtn">Igual ao Player 1</span><span class="mcbtn">Minha skin original</span><span class="mcbtn">PNG...</span><span class="mcbtn">Abrir pasta de skins</span></div>
+        </div>
+      </article>
+
+      <article class="card gstep">
+        <span class="n">7</span>
+        <div>
+          <h3>Ajuste os controles</h3>
+          <p>Na tela <strong>Controles</strong>, cada Player tem sua configuração: tipo de controle (ou Automático), sensibilidade da câmera, inverter Y e agachar de segurar ou alternar. Para trocar um botão, clique na ação e aperte o botão no controle (<span class="key">Esc</span> cancela, <span class="key">Delete</span> apaga).</p>
+          <div class="ui"><span class="mcbtn">Console: Automático</span><span class="mcbtn">Câmera: 100%</span><span class="mcbtn">Inverter Y: Não</span><span class="mcbtn">Agachar: Segurar</span></div>
+        </div>
+      </article>
+
+      <article class="card gstep">
+        <span class="n">8</span>
+        <div>
+          <h3>Teclas de outros mods</h3>
+          <p>Na aba <strong>Mods</strong> da tela de Controles aparecem as teclas dos seus outros mods. Clique numa e aperte um botão do controle para ligar os dois.</p>
+          <div class="ui"><span class="mcbtn">Aba: Minecraft</span><span class="mcbtn on">Aba: Mods</span></div>
+        </div>
+      </article>
+
+      <article class="card gstep wide">
+        <span class="n">9</span>
+        <div>
+          <h3>Digitando no chat pelo controle</h3>
+          <p>Quando um jogador de controle abre o chat (seta <span class="key">→</span> no direcional) ou escreve numa placa, aparece um teclado na tela:</p>
+          <div class="ui">
+            <span class="uikey"><span class="key">A</span> digita</span>
+            <span class="uikey"><span class="key">B</span> apaga</span>
+            <span class="uikey"><span class="key">X</span> espaço</span>
+            <span class="uikey"><span class="key">Y</span> maiúscula</span>
+            <span class="uikey"><span class="key">Start</span> Enter</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="controles" data-tab="como-usar">
+  <div class="wrap ctrl">
+    <div >
+      <div class="eyebrow">Controles</div>
+      <h2>Pega o controle<br><span class="gtext">e joga.</span></h2>
+      <p style="color:var(--muted);font-size:17px">O Player 1 continua no teclado e mouse. Os outros já começam com um layout pronto — e tudo pode ser trocado na tela de Controles.</p>
+      <ul class="checklist">
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Analógico esquerdo</strong> anda e move o cursor nos menus.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Analógico direito</strong> mexe a câmera e rola listas.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Agachar</strong> de segurar ou de alternar — você escolhe.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Sensibilidade</strong> da câmera e <strong>Y invertido</strong> por jogador.</span></li>
+      </ul>
+    </div>
+    <div class="card" style="padding:0">
+      <div class="ctabs" role="tablist">
+        <button class="on" data-pad="xbox">Xbox</button>
+        <button data-pad="ps">PlayStation</button>
+        <button data-pad="sw">Switch</button>
+      </div>
+      <div id="crows"></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-tab="como-usar">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Dúvidas</div>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details class="card"><summary>Preciso comprar outra conta para cada jogador?</summary><p>Não. Só o Player 1 usa a conta dele. Os jogadores extras entram automaticamente com uma conta offline baseada no seu nome (Nome_2, Nome_3, Nome_4).</p></details>
+      <details class="card"><summary>Funciona com Forge, NeoForge ou Bedrock?</summary><p>Esta versão é para Minecraft Java com Fabric. Forge, NeoForge e Bedrock não são suportados.</p></details>
+      <details class="card"><summary>Meu PC aguenta?</summary><p>Cada jogador extra abre outra instância do jogo, então o uso de memória e processador cresce com o número de pessoas. Para 3 ou 4 jogadores, recomendamos 16 GB de RAM e uma distância de renderização menor.</p></details>
+      <details class="card"><summary>O controle não aparece. E agora?</summary><p>Conecte o controle antes de abrir a tela Co-op e clique em “Procurar controles”. Cada controle só pode pertencer a um jogador por vez.</p></details>
+      <details class="card"><summary>O Player 2 fechou logo depois de abrir.</summary><p>Confira se o Fabric API está na pasta mods e se a versão do Java está certa (Java 25 para 26.2, Java 21 para 1.21.x). O próprio mod mostra o caminho do log quando isso acontece.</p></details>
+      <details class="card"><summary>Posso usar com outros mods?</summary><p>Sim. Na tela de Controles existe a aba “Mods”, onde você liga as teclas dos seus outros mods a botões do controle.</p></details>
+    </div>
+  </div>
+</section>
+
+<section data-tab="resumo" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div class="eyebrow" style="justify-content:center">Co-op Local 1.9.4</div>
+      <h2>Chama a galera.</h2>
+      <p>Transforme seu PC num multiplayer de sofá em 2 minutos.</p>
+      <a href="#download" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        Baixar agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Co-op Local · MIT</span>
+    <span>Não é um produto oficial do Minecraft. Não aprovado nem associado à Mojang ou Microsoft.</span>
+  </div>
+</footer>
+
+<script>
+// ---- Hero: 4 cenas pixeladas ----
+(function(){
+  const scenes=[
+    {name:'Player 1',c:'#4ade80',sky:['#5aa0ff','#bfe1ff'],sun:'#fff6b0',time:'day',seed:3},
+    {name:'Player 2',c:'#22d3ee',sky:['#ff7f5c','#ffcf94'],sun:'#ffe1a6',time:'sunset',seed:11},
+    {name:'Player 3',c:'#fbbf24',sky:['#070d24','#22305a'],sun:'#e8ecff',time:'night',seed:21},
+    {name:'Player 4',c:'#f472b6',sky:['#8fc4ff','#d6ecff'],sun:'#fff6b0',time:'snow',seed:7},
+  ];
+  const screen=document.getElementById('screen');
+  function rng(s){return()=>{s=(s*9301+49297)%233280;return s/233280}}
+  scenes.forEach((sc,idx)=>{
+    const v=document.createElement('div');v.className='view';
+    const cv=document.createElement('canvas');cv.width=96;cv.height=60;v.appendChild(cv);
+    v.insertAdjacentHTML('beforeend',`<span class="ptag" style="color:${sc.c}"><i style="background:${sc.c}"></i><span style="color:#fff">${sc.name}</span></span><span class="cross"></span><div class="hotbar">${Array.from({length:9},(_,i)=>`<b class="${i===idx*2?'sel':''}"></b>`).join('')}</div>`);
+    screen.appendChild(v);
+    const g=cv.getContext('2d'),r=rng(sc.seed),W=96,H=60;
+    const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,sc.sky[0]);grad.addColorStop(1,sc.sky[1]);
+    g.fillStyle=grad;g.fillRect(0,0,W,H);
+    if(sc.time==='night'){for(let i=0;i<34;i++){g.fillStyle='rgba(255,255,255,'+(.4+r()*.6)+')';g.fillRect(r()*W|0,r()*30|0,1,1)}}
+    g.fillStyle=sc.sun;g.fillRect(70,8,8,8);
+    if(sc.time!=='night'){g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<3;i++){const x=r()*80|0,y=6+r()*14|0;g.fillRect(x,y,12,3);g.fillRect(x+3,y-2,7,2)}}
+    const far=sc.time==='night'?'#18263a':sc.time==='sunset'?'#8a5a7a':'#7fa0c8';
+    g.fillStyle=far;let h=34;for(let x=0;x<W;x+=2){h+=(r()-.5)*3;h=Math.max(28,Math.min(38,h));g.fillRect(x,h|0,2,H)}
+    const top=sc.time==='snow'?'#f4f8ff':sc.time==='night'?'#2f6b27':'#5fbf3a';
+    const top2=sc.time==='snow'?'#dfe8f5':sc.time==='night'?'#285c21':'#4ea52f';
+    const dirt=sc.time==='night'?'#4d3420':'#8a5a35';
+    let gy=44;const hs=[];
+    for(let x=0;x<W;x+=4){gy+=Math.round((r()-.5)*2)*2;gy=Math.max(38,Math.min(50,gy));hs.push(gy);
+      g.fillStyle=dirt;g.fillRect(x,gy,4,H-gy);
+      g.fillStyle=(x/4)%2?top:top2;g.fillRect(x,gy,4,3);
+      g.fillStyle='rgba(0,0,0,.12)';for(let y=gy+5;y<H;y+=3)if(r()>.6)g.fillRect(x+(r()*3|0),y,1,1);
+      g.fillStyle='#7a7a7a';if(r()>.5)g.fillRect(x+(r()*3|0),H-3-(r()*4|0),2,2);
+    }
+    for(let t=0;t<3;t++){const i=(r()*hs.length)|0,x=i*4,y=hs[i];
+      g.fillStyle=sc.time==='night'?'#3a2814':'#6b4a26';g.fillRect(x+1,y-9,2,9);
+      g.fillStyle=sc.time==='snow'?'#2d6b3a':sc.time==='night'?'#1f4a1a':'#2f8a2a';g.fillRect(x-3,y-15,10,7);g.fillRect(x-1,y-18,6,3);
+      if(sc.time==='snow'){g.fillStyle='#fff';g.fillRect(x-3,y-15,10,1);g.fillRect(x-1,y-18,6,1)}
+    }
+    if(sc.time==='snow'){for(let i=0;i<40;i++){g.fillStyle='rgba(255,255,255,.9)';g.fillRect(r()*W|0,r()*H|0,1,1)}}
+    if(sc.time==='night'){g.fillStyle='#ffb347';g.fillRect(40,hs[10]-3,1,3);g.fillStyle='rgba(255,180,70,.25)';g.fillRect(37,hs[10]-6,7,7)}
+  });
+})();
+
+// ---- Tabela de controles (padrões reais do mod) ----
+(function(){
+  const map={
+    xbox:{a:'A',b:'B',x:'X',y:'Y',lb:'LB',rb:'RB',lt:'LT',rt:'RT',st:'Menu',ls:'LS',rs:'RS'},
+    ps:{a:'✕',b:'○',x:'□',y:'△',lb:'L1',rb:'R1',lt:'L2',rt:'R2',st:'Options',ls:'L3',rs:'R3'},
+    sw:{a:'A',b:'B',x:'Y',y:'X',lb:'L',rb:'R',lt:'ZL',rt:'ZR',st:'+',ls:'LS',rs:'RS'}
+  };
+  Object.values(map).forEach(m=>{m.up='↑';m.right='→'});
+  const rows=[['Pular','a'],['Atacar / quebrar','rt'],['Usar / colocar','lt'],['Inventário','y'],['Soltar item','b'],['Trocar de mão','x'],['Agachar','rs'],['Correr','ls'],['Item anterior / próximo','lb','rb'],['Mudar câmera','up'],['Abrir chat','right'],['Pausar','st']];
+  const el=document.getElementById('crows');
+  function render(p){const m=map[p];el.innerHTML=rows.map(r=>`<div class="crow"><span>${r[0]}</span><span>${r.slice(1).map(k=>`<span class="key">${m[k]}</span>`).join(' ')}</span></div>`).join('')}
+  document.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ctabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.pad)});
+  render('xbox');
+})();
+
+// ---- Teclado virtual animado ----
+(function(){
+  const k=document.getElementById('kbd'),keys='QWERTYUIOPASDFGHJKL⌫ZXCVBNM␣↵⇧'.split('');
+  k.innerHTML=keys.map(c=>`<b>${c}</b>`).join('');
+  const bs=k.querySelectorAll('b'),word='OLA';let i=0;
+  setInterval(()=>{bs.forEach(b=>b.classList.remove('on'));const ch=word[i%word.length];const t=[...bs].find(b=>b.textContent===ch);if(t)t.classList.add('on');i++},700);
+})();
+
+// ---- Terminal que digita ----
+(function(){
+  const t=document.getElementById('term');
+  const lines=[
+    ['<span class="pr">❯</span> <span class="hl">ls mods/</span>',300],
+    ['  fabric-api-0.x.jar',120],
+    ['  coop-local-26.2.jar  <span class="ok">← novo</span>',400],
+    ['',100],
+    ['<span class="pr">❯</span> <span class="hl">launch minecraft --profile fabric-26.2</span>',500],
+    ['<span class="cm">[info] Loading Fabric Loader 0.19.5</span>',200],
+    ['<span class="cm">[info] Loading 2 mods: cooplocal, fabric-api</span>',300],
+    ['<span class="ok">[cooplocal]</span> 3 controle(s) encontrado(s).',400],
+    ['<span class="ok">[cooplocal]</span> Abrindo Player 2 na tela dividida...',350],
+    ['<span class="ok">[cooplocal]</span> Abrindo Player 3 na tela dividida...',350],
+    ['<span class="ok">[cooplocal]</span> Abrindo Player 4 na tela dividida...',500],
+    ['<span class="pr">✔</span> <span class="hl">4 jogadores no mundo. Divirtam-se!</span>',0]
+  ];
+  let started=false;
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;run()}},{threshold:.3});
+  io.observe(t);
+  function run(){let out='',i=0;(function next(){if(i<lines.length){out+=lines[i][0]+'\n';t.innerHTML=out+'<span class="caret"></span>';setTimeout(next,lines[i++][1]+150)}})()}
+})();
+
+// ---- Brilho que segue o mouse ----
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.card');if(!c)return;
+  const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+});
+
+// ---- Abas: Resumo / Como usar / Download ----
+(function(){
+  const tabs=['resumo','como-usar','download'];
+  function show(tab,targetId){
+    document.querySelectorAll('[data-tab]').forEach(el=>el.classList.toggle('show',el.dataset.tab===tab));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===tab));
+    const t=targetId&&document.getElementById(targetId);
+    if(t&&!t.classList.contains('first'))t.scrollIntoView();else scrollTo(0,0);
+  }
+  function route(hash,push){
+    const id=(hash||'').replace('#','')||'resumo';
+    let tab=tabs.includes(id)?id:null,target=null;
+    if(!tab){const el=document.getElementById(id);const owner=el&&el.closest('[data-tab]');if(owner){tab=owner.dataset.tab;target=id}}
+    tab=tab||'resumo';
+    if(push)history.pushState(null,'','#'+(target||tab));
+    show(tab,target);
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    e.preventDefault();route(a.getAttribute('href')==='#'?'#resumo':a.getAttribute('href'),true);
+  });
+  addEventListener('popstate',()=>route(location.hash,false));
+  route(location.hash,false);
+})();
+</script>
+</body>
+</html>
