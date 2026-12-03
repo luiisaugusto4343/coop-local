@@ -16,7 +16,10 @@ const json = (data, status = 200) =>
     headers: { ...CORS, "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
+// Sites que usam esta API: "coop" (Co-op Local) e "luisin" (portfólio Luisin4343)
+const SITES = { coop: "comments", luisin: "comments-luisin" };
 const VERSIONS = ["26.2", "1.21.11", "1.21.8", ""];
+const PROJECTS = ["", "coop-local", "entresonho", "novos-minerios", "someone-is-watching", "pvp-training", "bounty-hunter", "more-pickaxes", "pode-quebrar", "villagers-customized", "capivaracraft"];
 const MAX_LIST = 200;
 const COOLDOWN_MS = 45_000;
 
@@ -44,11 +47,13 @@ const cleanText = (s, max) =>
     .trim()
     .slice(0, max);
 
-const pub = (c) => ({ id: c.id, name: c.name, text: c.text, rating: c.rating, version: c.version, t: c.t });
+const pub = (c) => ({ id: c.id, name: c.name, text: c.text, rating: c.rating, version: c.version, project: c.project || "", t: c.t });
 
 export default async (req, context) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-  const store = getStore({ name: "comments", consistency: "strong" });
+  const site = new URL(req.url).searchParams.get("site") || "coop";
+  if (!SITES[site]) return json({ error: "site" }, 400);
+  const store = getStore({ name: SITES[site], consistency: "strong" });
 
   if (req.method === "GET") {
     const { blobs } = await store.list({ prefix: "c/" });
@@ -66,6 +71,7 @@ export default async (req, context) => {
     const text = cleanText(body.text, 600);
     const rating = Math.max(0, Math.min(5, parseInt(body.rating, 10) || 0));
     const version = VERSIONS.includes(body.version) ? body.version : "";
+    const project = PROJECTS.includes(body.project) ? body.project : "";
 
     if (name.length < 2) return json({ error: "name" }, 400);
     if (text.length < 3) return json({ error: "text" }, 400);
@@ -80,7 +86,7 @@ export default async (req, context) => {
 
     const t = Date.now();
     const id = `c/${String(t).padStart(15, "0")}-${crypto.randomBytes(4).toString("hex")}`;
-    const comment = { id, name, text, rating, version, t };
+    const comment = { id, name, text, rating, version, project, t };
     await store.setJSON(id, comment);
     return json({ comment: pub(comment) }, 201);
   }
