@@ -972,13 +972,13 @@ document.addEventListener('pointermove',e=>{
   const C={
     pt:{tab:'Comentários',eyebrow:'Comunidade',title:'O que a galera está <span class="gtext">dizendo</span>',sub:'Já jogou com o Co-op Local? Conta como foi! Não precisa de conta, é só escolher um nome.',formTitle:'Deixe seu comentário',name:'Seu nome',namePh:'Ex.: Steve_BR',rating:'Nota',version:'Versão',verAny:'—',text:'Comentário',textPh:'O que achou do mod?',send:'Publicar comentário',rules:'Seja gentil: palavrões, ofensas e links são bloqueados.',total:'comentários',total1:'comentário',avg:'nota média',
       sending:'Enviando...',ok:'Comentário publicado! Valeu! 🎉',empty:'Ninguém comentou ainda.',emptySub:'Seja o primeiro!',loadErr:'Não foi possível carregar os comentários agora.',
-      err:{name:'Escolha um nome com pelo menos 2 letras.',text:'Escreva um comentário com pelo menos 3 letras.',link:'Links não são permitidos.',bad:'Seu comentário tem palavras bloqueadas. Tenta de novo sem palavrão!',slow:'Calma! Espere alguns segundos antes de comentar de novo.',net:'Não deu pra enviar. Verifique sua internet e tente de novo.'},del:'Apagar',delQ:'Apagar este comentário?'},
+      err:{name:'Escolha um nome com pelo menos 2 letras.',text:'Escreva um comentário com pelo menos 3 letras.',link:'Links não são permitidos.',bad:'Seu comentário tem palavras bloqueadas. Tenta de novo sem palavrão!',slow:'Calma! Espere alguns segundos antes de comentar de novo.',net:'Não deu pra enviar. Verifique sua internet e tente de novo.',down:'O sistema de comentários ainda não está ligado neste site.'},del:'Apagar',delQ:'Apagar este comentário?'},
     en:{tab:'Comments',eyebrow:'Community',title:'What people are <span class="gtext">saying</span>',sub:'Played with Co-op Local? Tell us how it went! No account needed — just pick a name.',formTitle:'Leave a comment',name:'Your name',namePh:'e.g. Steve_US',rating:'Rating',version:'Version',verAny:'—',text:'Comment',textPh:'What did you think of the mod?',send:'Post comment',rules:'Be kind: swearing, insults and links are blocked.',total:'comments',total1:'comment',avg:'average rating',
       sending:'Sending...',ok:'Comment posted! Thanks! 🎉',empty:'No comments yet.',emptySub:'Be the first!',loadErr:'Couldn\'t load comments right now.',
-      err:{name:'Pick a name with at least 2 letters.',text:'Write a comment with at least 3 letters.',link:'Links are not allowed.',bad:'Your comment has blocked words. Try again without swearing!',slow:'Easy! Wait a few seconds before commenting again.',net:'Couldn\'t send. Check your connection and try again.'},del:'Delete',delQ:'Delete this comment?'},
+      err:{name:'Pick a name with at least 2 letters.',text:'Write a comment with at least 3 letters.',link:'Links are not allowed.',bad:'Your comment has blocked words. Try again without swearing!',slow:'Easy! Wait a few seconds before commenting again.',net:'Couldn\'t send. Check your connection and try again.',down:'The comment system isn\'t enabled on this site yet.'},del:'Delete',delQ:'Delete this comment?'},
     es:{tab:'Comentarios',eyebrow:'Comunidad',title:'Lo que la gente está <span class="gtext">diciendo</span>',sub:'¿Ya jugaste con Co-op Local? ¡Cuéntanos qué tal! No necesitas cuenta, solo elige un nombre.',formTitle:'Deja tu comentario',name:'Tu nombre',namePh:'Ej.: Steve_ES',rating:'Nota',version:'Versión',verAny:'—',text:'Comentario',textPh:'¿Qué te pareció el mod?',send:'Publicar comentario',rules:'Sé amable: las groserías, insultos y enlaces están bloqueados.',total:'comentarios',total1:'comentario',avg:'nota media',
       sending:'Enviando...',ok:'¡Comentario publicado! ¡Gracias! 🎉',empty:'Nadie ha comentado todavía.',emptySub:'¡Sé el primero!',loadErr:'No se pudieron cargar los comentarios ahora.',
-      err:{name:'Elige un nombre con al menos 2 letras.',text:'Escribe un comentario con al menos 3 letras.',link:'No se permiten enlaces.',bad:'Tu comentario tiene palabras bloqueadas. ¡Inténtalo sin groserías!',slow:'¡Calma! Espera unos segundos antes de comentar otra vez.',net:'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'},del:'Borrar',delQ:'¿Borrar este comentario?'}
+      err:{name:'Elige un nombre con al menos 2 letras.',text:'Escribe un comentario con al menos 3 letras.',link:'No se permiten enlaces.',bad:'Tu comentario tiene palabras bloqueadas. ¡Inténtalo sin groserías!',slow:'¡Calma! Espera unos segundos antes de comentar otra vez.',net:'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',down:'El sistema de comentarios todavía no está activado en este sitio.'},del:'Borrar',delQ:'¿Borrar este comentario?'}
   };
   const L=()=>C[window.LANG]||C.pt;
   const $=id=>document.getElementById(id);
@@ -1025,7 +1025,7 @@ document.addEventListener('pointermove',e=>{
   $('cmstars').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStars(+b.dataset.v===rating?0:+b.dataset.v)});
   $('cmstars').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)$('cmstars').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=+b.dataset.v))});
   $('cmstars').addEventListener('mouseleave',()=>setStars(rating));
-  textI.addEventListener('input',()=>$('cmcount').textContent=textI.value.length);
+  const cnt=()=>$('cmcount').textContent=textI.value.length;['input','change'].forEach(ev=>textI.addEventListener(ev,cnt));addEventListener('pageshow',cnt);cnt();
   try{nameI.value=localStorage.getItem('cooplocal-name')||''}catch(e){}
   function say(t,ok){msg.textContent=t;msg.className='cmmsg '+(ok?'ok':'err')}
   form.addEventListener('submit',async e=>{
@@ -1037,7 +1037,7 @@ document.addEventListener('pointermove',e=>{
     try{
       const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,text,rating,version:verI.value,website:$('cmhp').value})});
       const j=await r.json().catch(()=>({}));
-      if(!r.ok)return say(l.err[j.error]||l.err.net);
+      if(!r.ok)return say(l.err[j.error]||(r.status===404||r.status>=500?l.err.down:l.err.net));
       try{localStorage.setItem('cooplocal-name',name)}catch(e){}
       if(j.comment){data=[j.comment,...(data||[])];renderList()}
       textI.value='';$('cmcount').textContent='0';setStars(0);say(l.ok,true);
